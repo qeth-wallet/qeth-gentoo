@@ -44,7 +44,7 @@ SRC_URI="
 		https://files.pythonhosted.org/packages/a6/2f/5ec6be52952de47e79b1d250c00a922365a76503e3c75605c1cd890c61aa/trie-3.1.0.tar.gz
 	)
 	qr? (
-		https://files.pythonhosted.org/packages/b9/30/ad0e0352c593712ebb47143571ff11b130812e2852d7540e7c80cdf23340/zxing_cpp-3.1.1.tar.gz
+		https://files.pythonhosted.org/packages/1a/92/7e2dc370a5d307cc3f932fd9349b2ea7bf0a76e2d19a87a4f3b6c9aba4c3/zxing_cpp-3.2.1.tar.gz
 	)
 	trezor? (
 		https://files.pythonhosted.org/packages/5e/f8/479a694f6d6f39f53e77733c653879e5b047cdeb458f8e6e550379540802/trezor-0.20.2.tar.gz
@@ -131,7 +131,7 @@ BDEPEND="${PYTHON_DEPS}
 			dev-python/poetry-core[${PYTHON_USEDEP}]
 		)
 		qr? (
-			dev-python/scikit-build-core[${PYTHON_USEDEP}]
+			>=dev-python/scikit-build-core-1.0[${PYTHON_USEDEP}]
 			dev-python/nanobind[${PYTHON_USEDEP}]
 		)
 	')
@@ -176,7 +176,7 @@ src_install() {
 		cached_property-2.0.1.tar.gz eth_bloom-4.0.0.tar.gz lru_dict-1.4.1.tar.gz
 		py_ecc-8.0.0.tar.gz py_evm-0.12.1b1.tar.gz trie-3.1.0.tar.gz
 	)
-	use qr && vend+=( zxing_cpp-3.1.1.tar.gz )
+	use qr && vend+=( zxing_cpp-3.2.1.tar.gz )
 	# Trezor: trezorlib + the pieces of its closure not in ::gentoo (the rest —
 	# construct, noiseprotocol, libusb1, keyring, … — are RDEPEND above).
 	use trezor && vend+=(
